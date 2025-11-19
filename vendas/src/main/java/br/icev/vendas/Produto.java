@@ -1,6 +1,7 @@
 package br.icev.vendas;
 
 import java.math.BigDecimal;
+import java.util.Objects;
 
 public class Produto {
     private final String codigo;
@@ -8,15 +9,33 @@ public class Produto {
     private final BigDecimal precoUnitario;
 
     public Produto(String codigo, String nome, BigDecimal precoUnitario) {
-        throw new UnsupportedOperationException("TODO implementar");
+        this.codigo = codigo;
+        this.nome = nome;
+        this.precoUnitario = precoUnitario;
     }
 
-    public String getCodigo() { throw new UnsupportedOperationException("TODO"); }
-    public String getNome() { throw new UnsupportedOperationException("TODO"); }
-    public BigDecimal getPrecoUnitario() { throw new UnsupportedOperationException("TODO"); }
+    public String getCodigo() {
+        return codigo;
+    }
+
+    public String getNome() {
+        return nome;
+    }
+
+    public BigDecimal getPrecoUnitario() {
+        return precoUnitario;
+    }
 
     @Override
-    public boolean equals(Object o) { throw new UnsupportedOperationException("TODO"); }
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (!(o instanceof Produto)) return false;
+        Produto produto = (Produto) o;
+        return Objects.equals(codigo, produto.codigo);
+    }
+
     @Override
-    public int hashCode() { throw new UnsupportedOperationException("TODO"); }
+    public int hashCode() {
+        return Objects.hash(codigo);
+    }
 }
